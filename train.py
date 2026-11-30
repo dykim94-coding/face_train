@@ -67,6 +67,7 @@ def parse_args():
     p.add_argument('--model', choices=['s', 'tiny', 'nano'], default='s', help='YOLOX size')
     p.add_argument('--classes', nargs='+', default=['face'], choices=['face', 'hand', 'head'],
                    help='classes of the model; boxes of other classes in the data are ignored')
+    p.add_argument('--no-repeat', action='store_true', help='list every dataset once (ignore TRAIN_REPEAT)')
     p.add_argument('--input-size', type=int, default=640, help='square training / test size (multi-scale training spans about +-25%)')
     p.add_argument('--no-fp16', action='store_true')
     p.add_argument('--print-interval', type=int, default=50, help='log every N iterations')
@@ -156,7 +157,8 @@ def main():
     work = Path(args.output_dir) / name
     lists = work / 'lists'
     classes = list(args.classes)
-    n_train = merge_coco([(roots[n], 'train') for n in train_names for _ in range(TRAIN_REPEAT.get(n, 1))], lists / 'train.json',
+    n_train = merge_coco([(roots[n], 'train') for n in train_names
+                          for _ in range(1 if str(args.no_repeat) == 'True' else TRAIN_REPEAT.get(n, 1))], lists / 'train.json',
                          limit=args.limit_train, classes=classes)
     n_val = merge_coco([(roots[n], TRAIN_VAL_SPLIT[n]) for n in train_names if n in TRAIN_VAL_SPLIT], lists / 'val.json',
                        limit=args.limit_eval, classes=classes)
