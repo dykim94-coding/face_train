@@ -25,13 +25,20 @@ DATASETS = {                      # --dataset choice -> names used on disk / in 
     'all_small': ['kaggle', 'soloface', 'ai_hub_dms_sampling_small'],
     'all_small_noface': ['kaggle', 'soloface', 'ai_hub_dms_sampling_small', 'ir_no_face'],
     'open_images_fhh': ['open_images_fhh'],     # Open Images subset with face, hand and head boxes (see --classes)
+    # in-cabin data labelled with face, hand and head (tools/build_fhh_labelled.py), alone and with Open Images
+    'fhh_aihub': ['ai_hub_dms_fhh'],
+    'fhh_oi_aihub': ['open_images_fhh', 'ai_hub_dms_fhh'],
+    'fhh_incabin': ['ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
+    'fhh_oi_incabin': ['open_images_fhh', 'ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
 }
 PROJECT = 'FD-FS (Face - object detection, feasibility study)'   # same in tools/upload_dataset.py
 CLEARML_DATASET_NAME = {'kaggle': 'kaggle_face', 'soloface': 'soloface', 'ai_hub_dms_sampling': 'ai_hub_dms_sampling',
-                        'ai_hub_dms_sampling_small': 'ai_hub_dms_sampling_small', 'ir_no_face': 'ir_no_face', 'open_images_fhh': 'open_images_fhh'}
+                        'ai_hub_dms_sampling_small': 'ai_hub_dms_sampling_small', 'ir_no_face': 'ir_no_face', 'open_images_fhh': 'open_images_fhh',
+                        'ai_hub_dms_fhh': 'ai_hub_dms_fhh', 'fdh_hand_fhh': 'fdh_hand_fhh', 'data_fph_fhh': 'data_fph_fhh'}
 TRAIN_VAL_SPLIT = {'kaggle': 'val', 'soloface': 'val', 'ai_hub_dms_sampling': 'val',
-                   'ai_hub_dms_sampling_small': 'val', 'open_images_fhh': 'val'}   # used during training (both DMS subsets share one val split)
-TRAIN_REPEAT = {'ir_no_face': 10}   # tiny sets are listed this many times per epoch (ir_no_face: 253 images, train split only)
+                   'ai_hub_dms_sampling_small': 'val', 'open_images_fhh': 'val',
+                   'ai_hub_dms_fhh': 'val', 'fdh_hand_fhh': 'val', 'data_fph_fhh': 'val'}   # used during training (both DMS subsets share one val split)
+TRAIN_REPEAT = {'ir_no_face': 10, 'fdh_hand_fhh': 5}   # tiny sets are listed this many times per epoch (ir_no_face: 253 images, train split only; fdh_hand_fhh: 141)
 BENCHMARKS = {'kaggle_val': ('kaggle', 'val'), 'soloface_test': ('soloface', 'test'),
               'dms_val': ('ai_hub_dms_sampling', 'val')}
 OWN_BENCHMARK = {'open_images_fhh': ('oi_test', 'open_images_fhh', 'test')}    # extra benchmark, also scored per class
