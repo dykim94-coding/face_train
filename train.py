@@ -30,6 +30,7 @@ DATASETS = {                      # --dataset choice -> names used on disk / in 
     'fhh_oi_aihub': ['open_images_fhh', 'ai_hub_dms_fhh'],
     'fhh_incabin': ['ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
     'fhh_oi_incabin': ['open_images_fhh', 'ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
+    'fhh_oi_aihub_fph': ['open_images_fhh', 'ai_hub_dms_fhh', 'data_fph_fhh'],        # without the own IR hand recordings
 }
 PROJECT = 'FD-FS (Face - object detection, feasibility study)'   # same in tools/upload_dataset.py
 CLEARML_DATASET_NAME = {'kaggle': 'kaggle_face', 'soloface': 'soloface', 'ai_hub_dms_sampling': 'ai_hub_dms_sampling',
