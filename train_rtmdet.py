@@ -20,7 +20,7 @@ from train import CLEARML_DATASET_NAME, DATASETS, PROJECT, TRAIN_VAL_SPLIT   # n
 
 DOCKER_IMAGE = 'pytorch/pytorch:2.1.2-cuda12.1-cudnn8-devel'
 MMCV_WHEELS = 'https://download.openmmlab.com/mmcv/dist/cu121/torch2.1.0/index.html'
-PACKAGES = ['clearml', 'boto3', 'numpy<2', 'pycocotools', 'onnx', 'onnxsim', 'onnxruntime', 'psutil', 'tqdm']
+PACKAGES = ['clearml', 'boto3', 'numpy<2', 'pycocotools', 'onnx==1.16.2', 'onnxsim==0.4.36', 'protobuf<6', 'psutil', 'tqdm']   # newer onnx needs numpy 2
 COCO_WEIGHTS = {'tiny': 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_tiny_8xb32-300e_coco/rtmdet_tiny_8xb32-300e_coco_20220902_112414-78e30dcc.pth',
                 's': 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_s_8xb32-300e_coco/rtmdet_s_8xb32-300e_coco_20220905_161602-387a891e.pth'}
 CLASS_ID = {'face': 1, 'hand': 2, 'head': 3}
