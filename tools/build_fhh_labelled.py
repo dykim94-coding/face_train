@@ -6,6 +6,8 @@
                            (label_work/ai_hub_dms_sampling_small + ai_hub_dms_hand_extra)
     data/fdh_hand_fhh      own IR recordings with a hand in front of the face (label_work/fdh_hand)
     data/data_fph_fhh      room-mirror IR camera, front seats (label_work/data_fph), stored at half size as JPEG
+    data/dms_ir_fhh        own DMS IR cameras OV2311 / VG5761, frames sampled from the full sequences
+                           (label_work/dms_ir, train / val split by person), stored at half size as JPEG
 Each: images/<train|val>/, annotations/<train|val>.json with categories 1 face, 2 hand, 3 head.
 Only images marked as reviewed and not excluded are taken. Images are hard-linked where they are not resized.
 """
@@ -24,6 +26,7 @@ SETS = {                       # output name -> (label_work folders, scale, jpeg
     'ai_hub_dms_fhh': (['ai_hub_dms_sampling_small', 'ai_hub_dms_hand_extra'], 1.0),
     'fdh_hand_fhh': (['fdh_hand'], 1.0),
     'data_fph_fhh': (['data_fph'], 0.5),
+    'dms_ir_fhh': (['dms_ir'], 0.5),
 }
 MIN_SIDE = 2.0                 # px after scaling: smaller boxes are slips of the mouse
 

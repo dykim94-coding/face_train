@@ -31,14 +31,15 @@ DATASETS = {                      # --dataset choice -> names used on disk / in 
     'fhh_incabin': ['ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
     'fhh_oi_incabin': ['open_images_fhh', 'ai_hub_dms_fhh', 'fdh_hand_fhh', 'data_fph_fhh'],
     'fhh_oi_aihub_fph': ['open_images_fhh', 'ai_hub_dms_fhh', 'data_fph_fhh'],        # without the own IR hand recordings
+    'fhh_oi_aihub_fph_dmsir': ['open_images_fhh', 'ai_hub_dms_fhh', 'data_fph_fhh', 'dms_ir_fhh'],   # + own DMS cameras (OV2311, VG5761)
 }
 PROJECT = 'FD-FS (Face - object detection, feasibility study)'   # same in tools/upload_dataset.py
 CLEARML_DATASET_NAME = {'kaggle': 'kaggle_face', 'soloface': 'soloface', 'ai_hub_dms_sampling': 'ai_hub_dms_sampling',
                         'ai_hub_dms_sampling_small': 'ai_hub_dms_sampling_small', 'ir_no_face': 'ir_no_face', 'open_images_fhh': 'open_images_fhh',
-                        'ai_hub_dms_fhh': 'ai_hub_dms_fhh', 'fdh_hand_fhh': 'fdh_hand_fhh', 'data_fph_fhh': 'data_fph_fhh'}
+                        'ai_hub_dms_fhh': 'ai_hub_dms_fhh', 'fdh_hand_fhh': 'fdh_hand_fhh', 'data_fph_fhh': 'data_fph_fhh', 'dms_ir_fhh': 'dms_ir_fhh'}
 TRAIN_VAL_SPLIT = {'kaggle': 'val', 'soloface': 'val', 'ai_hub_dms_sampling': 'val',
                    'ai_hub_dms_sampling_small': 'val', 'open_images_fhh': 'val',
-                   'ai_hub_dms_fhh': 'val', 'fdh_hand_fhh': 'val', 'data_fph_fhh': 'val'}   # used during training (both DMS subsets share one val split)
+                   'ai_hub_dms_fhh': 'val', 'fdh_hand_fhh': 'val', 'data_fph_fhh': 'val', 'dms_ir_fhh': 'val'}   # used during training (both DMS subsets share one val split)
 TRAIN_REPEAT = {'ir_no_face': 10, 'fdh_hand_fhh': 5}   # tiny sets are listed this many times per epoch (ir_no_face: 253 images, train split only; fdh_hand_fhh: 141)
 BENCHMARKS = {'kaggle_val': ('kaggle', 'val'), 'soloface_test': ('soloface', 'test'),
               'dms_val': ('ai_hub_dms_sampling', 'val')}
